@@ -1,0 +1,56 @@
+/* main.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Astroyds Custom Styles */
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Base colors for explicit fallback */
+:root {
+    --color-bg-light: #fafafa;
+    --color-text-light: #111;
+    --color-bg-dark: #111;
+    --color-text-dark: #fafafa;
+}
+
+body {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-light);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.dark body {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-dark);
+}
+
+/* Custom Typography settings if needed */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Times New Roman', Georgia, serif;
+}
+
+.font-sans {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+    background: #333;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}

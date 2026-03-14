@@ -1,0 +1,25 @@
+# GitHub Actions Workflow Example
+# Place this in .github/workflows/ci.yml to enable GitHub Actions CI.
+
+name: CI Checks
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: phpunit
+      - name: Install Dependencies
+        run: if [ -f public_html/composer.json ]; then cd public_html && composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist; fi
+      - name: Run CI Script
+        run: cd public_html/ci && chmod +x ci-checks.sh && ./ci-checks.sh
