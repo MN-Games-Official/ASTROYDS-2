@@ -1,0 +1,9 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /data/
+Disallow: /src/
+Disallow: /tests/
+Disallow: /ci/
+Disallow: /scripts/
+
+Sitemap: https://astroyds.com/sitemap.php
